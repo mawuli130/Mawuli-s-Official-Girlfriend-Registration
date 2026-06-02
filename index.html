@@ -3,322 +3,904 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Official Girlfriend Application Portal</title>
+    <title>Official Girlfriend Application System 💕</title>
     <style>
-        :root {
-            --primary-color: #ff4757;
-            --secondary-color: #ff6b81;
-            --bg-color: #fff5f5;
-            --text-color: #2f3542;
-            --card-bg: #ffffff;
-        }
-
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            box-sizing: border-box;
         }
 
         body {
-            background-color: var(--bg-color);
-            background-image: radial-gradient(#ff6b81 0.5px, transparent 0.5px), radial-gradient(#ff6b81 0.5px, #fff5f5 0.5px);
-            background-size: 20px 20px;
-            background-position: 0 0, 10px 10px;
-            color: var(--text-color);
-            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
         }
 
-        .container {
-            max-width: 600px;
+        /* SPLASH SCREEN */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(255, 71, 87, 0.15);
-            border: 3px solid var(--primary-color);
-            position: relative;
-            overflow: hidden;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            animation: fadeOut 0.5s ease-in 3s forwards;
         }
 
-        .container::before {
-            content: "❤️";
-            position: absolute;
-            top: -10px;
-            right: -10px;
-            font-size: 80px;
-            opacity: 0.1;
-            transform: rotate(15deg);
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
         }
 
-        header {
+        .splash-content {
             text-align: center;
-            margin-bottom: 30px;
-            border-bottom: 2px dashed var(--secondary-color);
-            padding-bottom: 20px;
+            color: white;
+            animation: slideUp 1s ease-out;
         }
 
-        h1 {
-            color: var(--primary-color);
-            font-size: 24px;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .subtitle {
-            font-style: italic;
-            color: #747d8c;
-            font-size: 14px;
-        }
-
-        .terms-banner {
-            background-color: #ffeaa7;
-            border-left: 5px solid #fdcb6e;
-            padding: 12px;
-            border-radius: 4px;
-            margin-bottom: 25px;
-            font-size: 13px;
-            font-weight: bold;
-            color: #d63031;
-            animation: pulse 2s infinite;
+        .splash-logo {
+            font-size: 4em;
+            margin-bottom: 20px;
+            animation: pulse 1.5s infinite;
         }
 
         @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.01); }
-            100% { transform: scale(1); }
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .splash-title {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .splash-subtitle {
+            font-size: 1.2em;
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        .loading-bar {
+            width: 200px;
+            height: 4px;
+            background: #444;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .loading-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 100%;
+            animation: loading 3s ease-in-out;
+        }
+
+        @keyframes loading {
+            0% { width: 0; }
+            100% { width: 100%; }
+        }
+
+        .splash-text {
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 30px;
+            animation: blink 1.5s infinite 2s;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 650px;
+            width: 100%;
+            animation: slideInApp 0.6s ease-out 3.2s backwards;
+        }
+
+        @keyframes slideInApp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* PROGRESS BAR */
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-text {
+            font-size: 0.9em;
+            color: #999;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #764ba2;
+            font-size: 2.2em;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: #999;
+            font-size: 0.95em;
+        }
+
+        .subtitle-joke {
+            color: #ff6b6b;
+            font-weight: 600;
+            margin-top: 10px;
+            font-style: italic;
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 22px;
         }
 
-        label {
+        .form-group label {
             display: block;
+            color: #333;
             font-weight: 600;
             margin-bottom: 8px;
-            color: var(--text-color);
-            font-size: 15px;
+            font-size: 0.95em;
         }
 
-        input[type="text"], select, textarea {
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group select,
+        .form-group textarea {
             width: 100%;
             padding: 12px;
-            border: 2px solid #ced6e0;
-            border-radius: 8px;
-            font-size: 14px;
-            transition: all 0.3s ease;
-            background-color: #f1f2f6;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 0.95em;
+            transition: all 0.3s;
+            font-family: inherit;
         }
 
-        input[type="text"]:focus, select:focus, textarea:focus {
-            border-color: var(--primary-color);
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
             outline: none;
-            background-color: #fff;
-            box-shadow: 0 0 8px rgba(255, 71, 87, 0.2);
+            border-color: #667eea;
+            box-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+            transform: translateY(-2px);
         }
 
-        .radio-group, .checkbox-group {
+        .form-group textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .question-hint {
+            color: #ff6b6b;
+            font-size: 0.85em;
+            margin-top: 5px;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .form-group.checkbox {
             display: flex;
             flex-direction: column;
             gap: 10px;
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 8px;
-            border: 1px solid #e4e7eb;
         }
 
-        .radio-label, .checkbox-label {
+        .checkbox-item {
             display: flex;
             align-items: center;
             gap: 10px;
-            font-weight: normal;
+            padding: 8px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .checkbox-item:hover {
+            background: #f5f5f5;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            font-weight: 400;
             cursor: pointer;
         }
 
-        .btn-submit {
-            background-color: var(--primary-color);
+        .section-divider {
+            border-top: 2px solid #e0e0e0;
+            margin: 25px 0 20px 0;
+            padding-top: 20px;
+        }
+
+        .section-title {
+            color: #764ba2;
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             border: none;
-            padding: 15px 30px;
-            font-size: 18px;
-            font-weight: bold;
-            border-radius: 50px;
+            border-radius: 10px;
+            font-size: 1.05em;
+            font-weight: 600;
             cursor: pointer;
-            width: 100%;
+            transition: all 0.3s;
             margin-top: 20px;
-            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
-            transition: all 0.3s ease;
         }
 
-        .btn-submit:hover {
-            background-color: #ff2e44;
-            transform: translateY(-2px);
-            box-shadow: 0 7px 20px rgba(255, 71, 87, 0.6);
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
         }
 
-        .btn-submit:active {
-            transform: translateY(1px);
+        .submit-btn:active {
+            transform: translateY(-1px);
         }
 
-        /* Success Message Styling */
-        #success-message {
+        /* MODALS */
+        .modal {
             display: none;
-            text-align: center;
-            padding: 30px 10px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeInModal 0.3s;
         }
 
-        .success-icon {
-            font-size: 60px;
-            margin-bottom: 20px;
-            animation: bounce 1s infinite alternate;
+        @keyframes fadeInModal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 45px;
+            text-align: center;
+            max-width: 550px;
+            width: 90%;
+            animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8) rotateX(-10deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotateX(0deg);
+            }
+        }
+
+        .modal-emoji {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            animation: bounce 0.6s ease-out;
         }
 
         @keyframes bounce {
-            from { transform: translateY(0); }
-            to { transform: translateY(-10px); }
+            0% { transform: translateY(-30px); opacity: 0; }
+            50% { transform: translateY(10px); }
+            100% { transform: translateY(0); opacity: 1; }
         }
 
-        .receipt-card {
-            background: #f1f2f6;
-            border: 2px dashed var(--secondary-color);
-            padding: 20px;
+        .modal-title {
+            color: #764ba2;
+            font-size: 2em;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .modal-message {
+            color: #666;
+            font-size: 1em;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .score-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1.1em;
+            margin: 15px 0;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-direction: column;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 14px 28px;
+            border: none;
             border-radius: 10px;
-            margin-top: 20px;
-            text-align: left;
+            font-size: 1em;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
         }
 
-        .receipt-row {
-            margin-bottom: 10px;
-            font-size: 14px;
-            border-bottom: 1px solid #ddd;
-            padding-bottom: 5px;
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #25D366;
+            color: white;
+            font-size: 1.05em;
+        }
+
+        .btn-secondary:hover {
+            background: #1fa85a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-secondary:before {
+            content: "📱 ";
+        }
+
+        /* CONFETTI */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #667eea;
+            animation: confettiFall 3s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* SHARE BUTTONS */
+        .share-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .share-title {
+            color: #999;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .share-btn:hover {
+            background: #f5f5f5;
+            border-color: #667eea;
+        }
+
+        /* EASTER EGGS */
+        .easter-egg {
+            color: #ff6b6b;
+            font-weight: 600;
+            cursor: help;
+        }
+
+        .rating-slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #ddd;
+            outline: none;
+            -webkit-appearance: none;
+            accent-color: #667eea;
+        }
+
+        .rating-value {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-left: 10px;
+            font-weight: 600;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .modal-content {
+                padding: 30px;
+            }
+
+            .modal-title {
+                font-size: 1.6em;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- SPLASH SCREEN -->
+    <div class="splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo">💕</div>
+            <div class="splash-title">OFFICIAL SYSTEM</div>
+            <div class="splash-subtitle">Girlfriend Application Processing</div>
+            <div class="loading-bar">
+                <div class="loading-bar-fill"></div>
+            </div>
+            <div class="splash-text">Initializing database...</div>
+        </div>
+    </div>
 
-<div class="container">
-    <!-- The Form Section -->
-    <div id="application-form">
-        <header>
-            <h1>The Official Girlfriend Application Portal</h1>
-            <div class="subtitle">Vetting Board Chairman: <strong>Mawuli</strong></div>
-        </header>
-
-        <div class="terms-banner">
-            ⚠️ NOTICE: Approved candidates are entitled to a weekly allowance of exactly 5,000. Terms and conditions (mostly Mawuli's moods) apply.
+    <!-- MAIN FORM -->
+    <div class="container">
+        <div class="progress-container">
+            <div class="progress-text">
+                <span>Application Progress</span>
+                <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
         </div>
 
-        <form id="loveForm" onsubmit="submitForm(event)">
-            <!-- Question 1 -->
+        <div class="header">
+            <h1>💕 GIRLFRIEND APPLICATION</h1>
+            <p>The official form to determine your compatibility</p>
+            <p class="subtitle-joke">⚠️ WARNING: This is 100% SERIOUS and NOT A JOKE AT ALL 😏</p>
+        </div>
+
+        <form id="applicationForm">
+            <!-- SECTION 1: PERSONAL INFO -->
+            <div class="section-divider"></div>
+            <div class="section-title">👤 Applicant Information</div>
+
             <div class="form-group">
-                <label for="applicant-name">1. Your Full Name (As it appears on your birth certificate or MoMo account):</label>
-                <input type="text" id="applicant-name" required placeholder="Enter name here...">
+                <label for="applicantName">Your Full Legal Name *</label>
+                <input type="text" id="applicantName" name="applicantName" placeholder="First and Last Name" required>
+                <div class="question-hint">⚠️ This must be EXACTLY as it appears in your government ID</div>
             </div>
 
-            <!-- Question 2 -->
             <div class="form-group">
-                <label>2. Are you truly ready to be the official, exclusive, certified girlfriend of Mawuli?</label>
-                <div class="radio-group">
-                    <label class="radio-label"><input type="radio" name="ready-status" value="Yes, 1000% ready!" checked> Yes, 1000% ready! Where do I sign?</label>
-                    <label class="radio-label"><input type="radio" name="ready-status" value="Yes, but I'm shy"> Yes, but let me pretend to be shy for 2 days.</label>
-                    <label class="radio-label"><input type="radio" name="ready-status" value="I want to see the 5000 first"> I am only ready because of the financial breakdown mentioned above.</label>
-                </div>
+                <label for="applicantAge">Age *</label>
+                <input type="number" id="applicantAge" name="applicantAge" min="18" max="120" placeholder="Must be 18+" required>
             </div>
 
-            <!-- Question 3 (The trick question from the prompt) -->
             <div class="form-group">
-                <label>3. CRITICAL SCENARIO: If the 5,000 weekly allowance fails to drop one week due to "network issues", how much will you still love Mawuli?</label>
-                <div class="radio-group">
-                    <label class="radio-label"><input type="radio" name="love-level" value="Love stays at 100%" checked> My love is unconditional! (100% full love status)</label>
-                    <label class="radio-label"><input type="radio" name="love-level" value="Love drops to 20%"> My love will temporarily drop to 20% until the alert drops.</label>
-                    <label class="radio-label"><input type="radio" name="love-level" value="Who is Mawuli?"> Love? Which love? Who is Mawuli? Please send my allowance.</label>
-                </div>
+                <label for="myName">Name of Your Future Boyfriend *</label>
+                <input type="text" id="myName" name="myName" placeholder="Their Name" value="Your Name" required>
+                <div class="question-hint">💡 Yes, this is the person's name 😉</div>
             </div>
 
-            <!-- Question 4 -->
+            <!-- SECTION 2: FINANCIAL TERMS -->
+            <div class="section-divider"></div>
+            <div class="section-title">💰 Financial Compatibility Agreement</div>
+
             <div class="form-group">
-                <label for="allowance-use">4. How do you plan to utilize your first 5,000 allowance? (Wrong answers only):</label>
-                <select id="allowance-use" required>
-                    <option value="" disabled selected>Select an option...</option>
-                    <option value="Buy credit to call Mawuli 24/7">Buy credit to call Mawuli 24/7 until his phone overheats</option>
-                    <option value="Invest it in making Mawuli's favorite food">Invest it in making local delicacies for my King</option>
-                    <option value="Flex on my ex-boyfriend on WhatsApp status">Post screenshots on my WhatsApp status to pepper my ex</option>
-                    <option value="To sponsor our wedding next weekend">Save it to sponsor our wedding next weekend</option>
+                <label for="allowanceAccept">Do you accept the weekly allowance of 5,000? *</label>
+                <select id="allowanceAccept" name="allowanceAccept" required>
+                    <option value="">-- Select Answer --</option>
+                    <option value="yes">YES!!! 😍 I'm IN! (Money + Love)</option>
+                    <option value="maybe">Maybe... 🤔 (Let's negotiate)</option>
+                    <option value="negotiate">ONLY if it's 10,000! 💸 (Haggling Mode Activated)</option>
+                    <option value="no">NO!!! 💪 (I'm too independent)</option>
                 </select>
             </div>
 
-            <!-- Question 5 -->
             <div class="form-group">
-                <label>5. Select your premium girlfriend skills (Check all that apply):</label>
-                <div class="checkbox-group">
-                    <label class="checkbox-label"><input type="checkbox" name="skills" value="Laughing at boring jokes" checked> Ability to laugh at Mawuli's jokes (even when they are not funny)</label>
-                    <label class="checkbox-label"><input type="checkbox" name="skills" value="Sending 'I miss you' texts"> Sending "I miss you" texts every 45 minutes</label>
-                    <label class="checkbox-label"><input type="checkbox" name="skills" value="Not saying 'I am fine'"> Answering questions directly without saying "I am fine" or "Nothing"</label>
-                    <label class="checkbox-label"><input type="checkbox" name="skills" value="Vibing to his favorite music"> Listening to his favorite music playlists without complaining</label>
+                <label for="moneyQuestion">If NO MONEY was given, how much would you love them? <span class="rating-value" id="moneyDisplay">50%</span></label>
+                <input type="range" id="moneyQuestion" name="moneyQuestion" min="0" max="100" value="50" class="rating-slider" required>
+                <div class="question-hint">Be HONEST! The lie detector is watching 👀</div>
+            </div>
+
+            <div class="form-group">
+                <label for="loveBudget">Monthly budget for "love maintenance"? *</label>
+                <select id="loveBudget" name="loveBudget" required>
+                    <option value="">-- Select Range --</option>
+                    <option value="0-50k">0 - 50,000 (Tight budget love)</option>
+                    <option value="50-100k">50,000 - 100,000 (Comfortable love)</option>
+                    <option value="100-200k">100,000 - 200,000 (Luxury love)</option>
+                    <option value="200k+">200,000+ (UNLIMITED LOVE MODE 🚀)</option>
+                </select>
+            </div>
+
+            <!-- SECTION 3: PERSONALITY -->
+            <div class="section-divider"></div>
+            <div class="section-title">😂 Personality & Lifestyle Check</div>
+
+            <div class="form-group">
+                <label for="craziness">On a scale of 1-10, how CRAZY are you? <span class="rating-value" id="crazyDisplay">5</span></label>
+                <input type="range" id="craziness" name="craziness" min="1" max="10" value="5" class="rating-slider" required>
+                <div class="question-hint">1 = Boring, 10 = Absolutely UNHINGED 🤪</div>
+            </div>
+
+            <div class="form-group">
+                <label for="foodQuestion">Your stance on food together? *</label>
+                <select id="foodQuestion" name="foodQuestion" required>
+                    <option value="">-- Select Answer --</option>
+                    <option value="cook">I'll cook romantic meals 👨‍🍳</option>
+                    <option value="both">We cook together (relationship goals) 👫</option>
+                    <option value="delivery">Delivery is LIFE 📱 (My kind of woman!)</option>
+                    <option value="eat-out">Let's eat out every night! 🍽️</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Which traits describe you? (Check all that apply) *</label>
+                <div class="checkbox">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="loyal" name="qualities" value="loyal">
+                        <label for="loyal">Loyal like a dog 🐕 (Will never cheat)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="funny" name="qualities" value="funny">
+                        <label for="funny">Funny & witty 😂 (Makes me laugh)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="supportive" name="qualities" value="supportive">
+                        <label for="supportive">Supportive & caring 💪 (My ride or die)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="independent" name="qualities" value="independent">
+                        <label for="independent">Independent & strong 👸 (Self-made woman)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="spontaneous" name="qualities" value="spontaneous">
+                        <label for="spontaneous">Spontaneous & adventurous 🎢 (Surprise me!)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="crazy" name="qualities" value="crazy">
+                        <label for="crazy">ABSOLUTELY CHAOTIC 🎉 (Life is boring otherwise)</label>
+                    </div>
                 </div>
             </div>
 
-            <!-- Question 6 -->
+            <!-- SECTION 4: RED FLAGS & DEALBREAKERS -->
+            <div class="section-divider"></div>
+            <div class="section-title">🚩 Honesty Check (Red Flags)</div>
+
             <div class="form-group">
-                <label for="confession">6. Any sweet words or final confessions to convince the Board Chairman (Mawuli)?</label>
-                <textarea id="confession" rows="3" placeholder="Write something romantic or funny here..."></textarea>
+                <label for="redFlag">What's your BIGGEST red flag? (Be BRUTALLY HONEST 😅)</label>
+                <textarea id="redFlag" name="redFlag" placeholder="e.g., I'm clingy, I talk too much, I check your phone, I love my ex..."></textarea>
             </div>
 
-            <button type="submit" class="btn-submit">💖 Submit Application to Mawuli 💖</button>
+            <div class="form-group">
+                <label for="dealBreaker">What would be an ABSOLUTE dealbreaker? *</label>
+                <input type="text" id="dealBreaker" name="dealBreaker" placeholder="e.g., Not funny enough, cheating, not giving money..." required>
+            </div>
+
+            <div class="form-group">
+                <label for="exFactor">How much do you STILL love your ex? <span class="rating-value" id="exDisplay">0%</span></label>
+                <input type="range" id="exFactor" name="exFactor" min="0" max="100" value="0" class="rating-slider" required>
+                <div class="question-hint">The truth detector is ON 🕵️</div>
+            </div>
+
+            <!-- SECTION 5: COMMITMENT -->
+            <div class="section-divider"></div>
+
+            <div class="form-group checkbox">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="agree" name="agree" required>
+                    <label for="agree">I swear ALL my answers are true and I'm ready to be someone's girlfriend 💍</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="understand" name="understand" required>
+                    <label for="understand">I understand I may be REJECTED and accept my fate 😭</label>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">🚀 SUBMIT APPLICATION (No turning back!)</button>
         </form>
     </div>
 
-    <!-- The Success Screen Section -->
-    <div id="success-message">
-        <div class="success-icon">🎉❤️🏆</div>
-        <h2 style="color: var(--primary-color); margin-bottom: 10px;">Application Successfully Transmitted!</h2>
-        <p style="font-size: 15px; margin-bottom: 20px;">Your responses have been securely delivered straight to Mawuli's heart and WhatsApp notification panel.</p>
-        
-        <div class="receipt-card">
-            <h3 style="margin-bottom: 15px; text-align: center; color: var(--text-color);">Official Interview Slip</h3>
-            <div class="receipt-row"><strong>Applicant Name:</strong> <span id="res-name"></span></div>
-            <div class="receipt-row"><strong>Readiness Status:</strong> <span id="res-ready"></span></div>
-            <div class="receipt-row"><strong>No-Money Love Level:</strong> <span id="res-love"></span></div>
-            <div class="receipt-row"><strong>Allowance Allocation:</strong> <span id="res-use"></span></div>
-            <div class="receipt-row"><strong>Stated Budget:</strong> 5,000.00 / Weekly</div>
-            <div class="receipt-row"><strong>Status:</strong> <span style="color: #2ed573; font-weight: bold;">Highly Favored & Pending Review</span></div>
+    <!-- RESULT MODAL -->
+    <div class="modal" id="resultModal">
+        <div class="modal-content">
+            <div class="modal-emoji" id="resultEmoji">💕</div>
+            <h2 class="modal-title" id="resultTitle">Approved!</h2>
+            <div class="modal-message" id="resultMessage">Welcome!</div>
+            <div class="score-badge" id="scoreBadge">0/100</div>
+            <div class="button-group">
+                <button class="btn-secondary" onclick="sendWhatsApp()">Message on WhatsApp</button>
+                <button class="btn-primary" onclick="shareResults()">Share Results 📤</button>
+                <button class="btn-primary" onclick="closeResult()">Close</button>
+            </div>
+            <div class="share-section" id="shareSection" style="display: none;">
+                <div class="share-title">Share your results:</div>
+                <div class="share-buttons">
+                    <button class="share-btn" onclick="copyToClipboard()">📋 Copy Score</button>
+                    <button class="share-btn" onclick="alert('Tag them on WhatsApp! 😂')">💬 Tag Friends</button>
+                </div>
+            </div>
         </div>
-        
-        <p style="margin-top: 20px; font-size: 13px; color: #747d8c; font-style: italic;">Next step: Kindly text Mawuli right now on WhatsApp to tell him you have completed the forms!</p>
     </div>
-</div>
 
-<script>
-    function submitForm(event) {
-        event.preventDefault();
-        
-        // Extracting form values
-        const name = document.getElementById('applicant-name').value;
-        const readyStatus = document.querySelector('input[name="ready-status"]:checked').value;
-        const loveLevel = document.querySelector('input[name="love-level"]:checked').value;
-        const allowanceUse = document.getElementById('allowance-use').value;
-        
-        // Populating the final summary/receipt screen
-        document.getElementById('res-name').innerText = name;
-        document.getElementById('res-ready').innerText = readyStatus;
-        document.getElementById('res-love').innerText = loveLevel;
-        document.getElementById('res-use').innerText = allowanceUse;
-        
-        // Hiding form and showing the hilarious success screen
-        document.getElementById('application-form').style.display = 'none';
-        document.getElementById('success-message').style.display = 'block';
-        
-        // Scroll to top of container smoothly
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-</script>
+    <script>
+        const form = document.getElementById('applicationForm');
+        const resultModal = document.getElementById('resultModal');
+        const totalQuestions = form.querySelectorAll('[required]').length;
+        let formData = {};
 
+        // Update sliders display
+        document.getElementById('moneyQuestion').addEventListener('input', (e) => {
+            document.getElementById('moneyDisplay').textContent = e.target.value + '%';
+        });
+
+        document.getElementById('craziness').addEventListener('input', (e) => {
+            document.getElementById('crazyDisplay').textContent = e.target.value;
+        });
+
+        document.getElementById('exFactor').addEventListener('input', (e) => {
+            document.getElementById('exDisplay').textContent = e.target.value + '%';
+        });
+
+        // Progress bar
+        form.addEventListener('change', updateProgress);
+        form.addEventListener('input', updateProgress);
+
+        function updateProgress() {
+            const filled = form.querySelectorAll('[required]:valid').length;
+            const progress = Math.round((filled / totalQuestions) * 100);
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressPercent').textContent = progress + '%';
+        }
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const applicantName = document.getElementById('applicantName').value;
+            const myName = document.getElementById('myName').value;
+            const applicantAge = document.getElementById('applicantAge').value;
+            const allowanceAccept = document.getElementById('allowanceAccept').value;
+            const moneyQuestion = parseInt(document.getElementById('moneyQuestion').value);
+            const craziness = parseInt(document.getElementById('craziness').value);
+            const exFactor = parseInt(document.getElementById('exFactor').value);
+            const dealBreaker = document.getElementById('dealBreaker').value;
+
+            formData = {
+                applicantName,
+                myName,
+                applicantAge,
+                allowanceAccept,
+                moneyQuestion,
+                craziness,
+                exFactor,
+                dealBreaker,
+                score: 0
+            };
+
+            // Calculate score
+            let score = 0;
+            const qualities = document.querySelectorAll('input[name="qualities"]:checked').length;
+
+            if (allowanceAccept === 'yes') score += 35;
+            if (allowanceAccept === 'maybe') score += 15;
+            if (allowanceAccept === 'negotiate') score += 20;
+
+            score += Math.min(moneyQuestion / 2, 15);
+            score += Math.min(craziness / 10 * 15, 15);
+            score += qualities * 4;
+            score -= exFactor / 5;
+
+            if (exFactor > 50) score -= 10;
+            if (applicantAge >= 25 && allowanceAccept === 'yes') score += 5;
+
+            score = Math.max(0, Math.min(100, Math.round(score)));
+            formData.score = score;
+
+            // Generate hilarious response
+            let resultEmoji, resultTitle, resultMessage;
+
+            if (score >= 85) {
+                resultEmoji = '💯🎉';
+                resultTitle = `${applicantName}, YOU'RE HIRED! 🚀`;
+                resultMessage = `<strong>CONGRATULATIONS!!!</strong> 🥳🍾<br><br>Welcome to your new job as the girlfriend of <strong>${myName}</strong>! 💕<br><br>You absolutely CRUSHED the interview with a score of <strong>${score}/100</strong>! 🔥<br><br>Starting compensation: 5,000 weekly allowance<br>Benefits: Unlimited love, cuddles, and memes 📱<br><br>When can you start? 😂<br><br><em style="color: #ff6b6b;">You only lost ${100-score} points for... nothing really!</em>`;
+            } else if (score >= 70) {
+                resultEmoji = '💚✨';
+                resultTitle = `${applicantName}, ALMOST THERE! 🎊`;
+                resultMessage = `<strong>GREAT NEWS!</strong> 😊<br><br>You scored <strong>${score}/100</strong>! You're definitely girlfriend material!<br><br>Just need to work on:<br>• Accepting the 5,000 weekly allowance (seriously, it's non-negotiable)<br>• Proving you love them even without money<br><br>We're impressed and want to know more! Ready to negotiate? 😉<br><br><em style="color: #ff6b6b;">You're ${score - 50} points away from PERFECTION!</em>`;
+            } else if (score >= 50) {
+                resultEmoji = '🤔💭';
+                resultTitle = `${applicantName}, INTERESTING... 👀`;
+                resultMessage = `Your score: <strong>${score}/100</strong><br><br>You're definitely UNIQUE! 😅<br><br>Strengths:<br>• You're honest about your red flags (we respect that)<br>• You're willing to be with them even without money (kinda)<br><br>Concerns:<br>• Your love for your ex is still at ${exFactor}% (yikes)<br>• The allowance acceptance is... questionable<br><br>Maybe try again after a breakup? 😂<br><br><em style="color: #ff6b6b;">Don't worry, you're not the first to fail this.</em>`;
+            } else if (score >= 30) {
+                resultEmoji = '😅💔';
+                resultTitle = `${applicantName}, EHHH... 😬`;
+                resultMessage = `Your score: <strong>${score}/100</strong><br><br>Okay, so... we have some CONCERNS. 📋<br><br>Issues:<br>• You still love your ex (${exFactor}%) - THAT'S A PROBLEM! 🚩<br>• The money acceptance is LOW<br>• Your red flags are... RED 🚩<br><br>Advice: Maybe work on yourself first? 💪<br><br><em style="color: #ff6b6b;">You're welcome to reapply after therapy.</em>`;
+            } else {
+                resultEmoji = '😭💔';
+                resultTitle = `${applicantName}, UNFORTUNATELY... 🚫`;
+                resultMessage = `Your score: <strong>${score}/100</strong><br><br>We deeply regret to inform you that... <br><br>This position has been filled with someone SIGNIFICANTLY more qualified. 😂<br><br>You scored less than 30, which means:<br>• You probably still love your ex (${exFactor}%? REALLY?)<br>• You don't care about the allowance<br>• Your red flags are MASSIVE 🚩<br><br>Best of luck finding someone else! You'll need it! 💪<br><br><em style="color: #ff6b6b;">No hard feelings! We just don't think this is the right fit.</em>`;
+            }
+
+            document.getElementById('resultEmoji').textContent = resultEmoji;
+            document.getElementById('resultTitle').textContent = resultTitle;
+            document.getElementById('resultMessage').innerHTML = resultMessage;
+            document.getElementById('scoreBadge').textContent = `Score: ${score}/100`;
+
+            // Trigger confetti for high scores
+            if (score >= 70) {
+                createConfetti();
+            }
+
+            resultModal.classList.add('show');
+        });
+
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.delay = Math.random() * 0.3 + 's';
+                confetti.style.background = ['#667eea', '#764ba2', '#ff6b6b', '#25D366', '#FFD700'][Math.floor(Math.random() * 5)];
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 3300);
+            }
+        }
+
+        function sendWhatsApp() {
+            const phoneNumber = '0599736415';
+            const { applicantName, score, myName } = formData;
+
+            const message = `Hey ${myName}! 👋\n\nI just completed the "Girlfriend Application Form" and I got a score of ${score}/100! 🎉\n\nMy name: ${applicantName}\n\nI'm officially applying to be your girlfriend! 💕\n\nLet's discuss the 5,000 weekly allowance deal! 😂💰`;
+
+            const encodedMessage = encodeURIComponent(message);
+            let formattedPhone = phoneNumber;
+            if (formattedPhone.startsWith('0')) {
+                formattedPhone = '233' + formattedPhone.substring(1);
+            }
+
+            const whatsappLink = `https://wa.me/${formattedPhone}?text=${encodedMessage}`;
+            window.open(whatsappLink, '_blank');
+        }
+
+        function shareResults() {
+            document.getElementById('shareSection').style.display = 'block';
+        }
+
+        function copyToClipboard() {
+            const text = `I scored ${formData.score}/100 on the OFFICIAL Girlfriend Application! Am I girlfriend material? 😂`;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Score copied! Now send it to the group! 😂');
+            });
+        }
+
+        function closeResult() {
+            resultModal.classList.remove('show');
+            form.reset();
+            updateProgress();
+        }
+
+        resultModal.addEventListener('click', function(e) {
+            if (e.target === resultModal) {
+                closeResult();
+            }
+        });
+    </script>
 </body>
 </html>
